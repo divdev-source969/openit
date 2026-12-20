@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Openit</string>
+    <string name="tab_files">الملفات</string>
+    <string name="tab_recent">الأخيرة</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="files_title">افتح أي ملف</string>
+    <string name="files_intro">اختر صورة أو ملف PDF أو Word أو Excel أو نصًا أو أي ملف آخر. تُحفظ تعديلاتك في نسخة جديدة داخل التنزيلات/Openit.</string>
+    <string name="pick_button">اختيار ملف</string>
+    <string name="recent_title">الملفات الأخيرة</string>
+    <string name="recent_empty">ستظهر هنا الملفات التي تفتحها.</string>
+    <string name="clear_recent">مسح القائمة</string>
+    <string name="remove">إزالة</string>
+    <string name="open">فتح</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="app_language">لغة التطبيق</string>
+    <string name="back">رجوع</string>
+    <string name="save_copy">حفظ نسخة</string>
+    <string name="saved_to">تم الحفظ في التنزيلات/Openit: %1$s</string>
+    <string name="failed">حدث خطأ: %1$s</string>
+    <string name="read_error">تعذّرت قراءة هذا الملف.</string>
+    <string name="other_type">لا يمكن فتح هذا النوع من الملفات داخل التطبيق.</string>
+    <string name="open_other">فتح بتطبيق آخر</string>
+    <string name="no_viewer">لا يوجد تطبيق لفتح هذا الملف.</string>
+    <string name="pdf_note">تُفتح ملفات PDF للقراءة. لتعديل ملف PDF افتحه في محرر PDF.</string>
+    <string name="image_note">أدر الصورة ثم احفظ نسخة.</string>
+    <string name="rotate_left">تدوير لليسار</string>
+    <string name="rotate_right">تدوير لليمين</string>
+    <string name="add_paragraph">إضافة فقرة</string>
+    <string name="add_row">إضافة صف</string>
+    <string name="add_column">إضافة عمود</string>
+    <string name="docx_note">ملفات Word تحتفظ بنصها وفقراتها. الخطوط والألوان والصور لا تُحفظ.</string>
+    <string name="xlsx_note">يعرض الورقة الأولى. الصيغ والألوان والمخططات لا تُحفظ.</string>
+    <string name="loading">جارٍ التحميل…</string>
+</resources>
