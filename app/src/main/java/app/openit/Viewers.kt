@@ -173,8 +173,11 @@ private fun PdfViewer(vm: OpenitVM, opened: Opened) {
             vm.reportFailure(e.message ?: e.javaClass.simpleName)
         }
     }
-    DisposableEffect(renderer) {
-        onDispose { renderer?.close() }
+    // Capture the value now: reading the delegate inside onDispose would close the
+    // renderer that has just loaded, and the first page would then crash.
+    val loadedRenderer = renderer
+    DisposableEffect(loadedRenderer) {
+        onDispose { loadedRenderer?.close() }
     }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(stringResource(R.string.pdf_note), color = MUTED_TEXT, fontSize = 13.sp)
