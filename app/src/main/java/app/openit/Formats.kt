@@ -67,6 +67,57 @@ object Formats {
         }
     }
 
+    /** A picture of one page, as JPEG bytes, with its size in pixels. */
+    class PageImage(val jpeg: ByteArray, val width: Int, val height: Int)
+
+    /** Writes a .docx with one picture per page, each on its own A4 page. */
+    fun writeDocxScan(out: OutputStream, pages: List<PageImage>) {
+        val cx = 5486400L // 6 inches in EMU, leaving room inside A4 margins
+        val body = StringBuilder()
+        val rels = StringBuilder()
+        for ((i, page) in pages.withIndex()) {
+            val id = i + 1
+            val cy = cx * page.height / page.width
+            rels.append("<Relationship Id=\"rId$id\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/image$id.jpeg\"/>")
+            body.append("<w:p><w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">")
+                .append("<wp:extent cx=\"$cx\" cy=\"$cy\"/>")
+                .append("<wp:docPr id=\"$id\" name=\"Page $id\"/>")
+                .append("<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">")
+                .append("<pic:pic><pic:nvPicPr><pic:cNvPr id=\"$id\" name=\"page$id.jpeg\"/><pic:cNvPicPr/></pic:nvPicPr>")
+                .append("<pic:blipFill><a:blip r:embed=\"rId$id\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>")
+                .append("<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"$cx\" cy=\"$cy\"/></a:xfrm>")
+                .append("<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr>")
+                .append("</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>")
+            if (i < pages.size - 1) body.append("<w:r><w:br w:type=\"page\"/></w:r>")
+            body.append("</w:p>")
+        }
+        val document = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
+            "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" " +
+            "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" " +
+            "xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" " +
+            "xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" " +
+            "xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><w:body>" +
+            body +
+            "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/>" +
+            "<w:pgMar w:top=\"1440\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/>" +
+            "</w:sectPr></w:body></w:document>"
+        val contentTypes = DOCX_CONTENT_TYPES.replace(
+            "<Default Extension=\"xml\"",
+            "<Default Extension=\"jpeg\" ContentType=\"image/jpeg\"/><Default Extension=\"xml\"",
+        )
+        val imageRels = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>" +
+            "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">" +
+            rels + "</Relationships>"
+
+        ZipOutputStream(out).use { zip ->
+            zip.putText("[Content_Types].xml", contentTypes)
+            zip.putText("_rels/.rels", DOCX_RELS)
+            zip.putText("word/document.xml", document)
+            zip.putText("word/_rels/document.xml.rels", imageRels)
+            for ((i, page) in pages.withIndex()) zip.putBytes("word/media/image${i + 1}.jpeg", page.jpeg)
+        }
+    }
+
     private fun docxDocument(paragraphs: List<String>): String {
         val body = StringBuilder()
         for (para in paragraphs) {
@@ -241,6 +292,12 @@ object Formats {
             "</Relationships>"
 
     // ---------- helpers ----------
+
+    private fun ZipOutputStream.putBytes(name: String, bytes: ByteArray) {
+        putNextEntry(ZipEntry(name))
+        write(bytes)
+        closeEntry()
+    }
 
     private fun ZipOutputStream.putText(name: String, text: String) {
         putNextEntry(ZipEntry(name))

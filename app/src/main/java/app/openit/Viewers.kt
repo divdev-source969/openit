@@ -89,6 +89,7 @@ fun ViewerHost(vm: OpenitVM, opened: Opened) {
                 DocKind.OTHER -> OtherFile(opened)
             }
         }
+        ConvertBar(vm, opened)
         vm.saved?.let { Text(stringResource(R.string.saved_to, it), color = OK_TEXT, fontSize = 14.sp) }
         vm.failure?.let { Text(stringResource(R.string.failed, it), color = ERROR_TEXT, fontSize = 14.sp) }
     }

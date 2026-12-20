@@ -32,4 +32,8 @@
     <string name="docx_note">Word files keep their text and paragraphs. Fonts, colours and pictures are not kept.</string>
     <string name="xlsx_note">Shows the first sheet. Formulas, colours and charts are not kept.</string>
     <string name="loading">Loading…</string>
+    <string name="convert_title">Convert to</string>
+    <string name="convert_note">Converts the file as it was opened. Use Save copy first if you want to keep your edits.</string>
+    <string name="convert_pdf_note">Each PDF page becomes a picture. Text is not read out of a PDF, so PDFs cannot be turned into editable text here.</string>
+    <string name="converting">Converting…</string>
 </resources>

@@ -34,6 +34,9 @@ class OpenitVM(app: Application) : AndroidViewModel(app) {
     /** Last error text, shown under the viewer. */
     var failure by mutableStateOf<String?>(null)
 
+    /** True while a conversion is running. */
+    var working by mutableStateOf(false)
+
     val recent = mutableStateListOf<Recent>()
 
     init {
@@ -91,6 +94,25 @@ class OpenitVM(app: Application) : AndroidViewModel(app) {
                 saved = withContext(Dispatchers.IO) { Storage.write(app, name, mime, writer) }
             } catch (e: Exception) {
                 failure = e.message ?: e.javaClass.simpleName
+            }
+        }
+    }
+
+    /** Converts the file as it was opened, writing the new file(s) into Downloads/Openit. */
+    fun convert(opened: Opened, target: String) {
+        if (working) return
+        viewModelScope.launch {
+            failure = null
+            saved = null
+            working = true
+            try {
+                val app = getApplication<Application>()
+                val names = withContext(Dispatchers.IO) { Converter.run(app, opened, target) }
+                saved = if (names.size == 1) names[0] else names[0] + " (+" + (names.size - 1) + ")"
+            } catch (e: Exception) {
+                failure = e.message ?: e.javaClass.simpleName
+            } finally {
+                working = false
             }
         }
     }

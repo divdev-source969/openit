@@ -32,4 +32,8 @@
     <string name="docx_note">ملفات Word تحتفظ بنصها وفقراتها. الخطوط والألوان والصور لا تُحفظ.</string>
     <string name="xlsx_note">يعرض الورقة الأولى. الصيغ والألوان والمخططات لا تُحفظ.</string>
     <string name="loading">جارٍ التحميل…</string>
+    <string name="convert_title">تحويل إلى</string>
+    <string name="convert_note">يحوّل الملف كما فُتح. استخدم «حفظ نسخة» أولًا إذا أردت الاحتفاظ بتعديلاتك.</string>
+    <string name="convert_pdf_note">تتحول كل صفحة من PDF إلى صورة. لا يُستخرج النص من الملف، لذلك لا يمكن تحويله هنا إلى نص قابل للتحرير.</string>
+    <string name="converting">جارٍ التحويل…</string>
 </resources>
