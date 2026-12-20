@@ -48,4 +48,6 @@ dependencies {
     implementation("androidx.compose.animation:animation")
     implementation("androidx.compose.material3:material3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // PDFBox for Android: reads the text layer of PDFs (github.com/TomRoush/PdfBox-Android).
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
 }

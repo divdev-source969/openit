@@ -34,6 +34,6 @@
     <string name="loading">جارٍ التحميل…</string>
     <string name="convert_title">تحويل إلى</string>
     <string name="convert_note">يحوّل الملف كما فُتح. استخدم «حفظ نسخة» أولًا إذا أردت الاحتفاظ بتعديلاتك.</string>
-    <string name="convert_pdf_note">تتحول كل صفحة من PDF إلى صورة. لا يُستخرج النص من الملف، لذلك لا يمكن تحويله هنا إلى نص قابل للتحرير.</string>
+    <string name="convert_pdf_note">يُقرأ النص من طبقة النص في ملف PDF. ملفات PDF الممسوحة ضوئيًا لا تحتوي على نص، لذلك تُحفظ صفحاتها كصور في Word.</string>
     <string name="converting">جارٍ التحويل…</string>
 </resources>

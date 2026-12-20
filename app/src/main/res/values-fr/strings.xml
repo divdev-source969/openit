@@ -34,6 +34,6 @@
     <string name="loading">Chargement…</string>
     <string name="convert_title">Convertir en</string>
     <string name="convert_note">Convertit le fichier tel qu\'il a été ouvert. Utilisez d\'abord Enregistrer une copie pour garder vos modifications.</string>
-    <string name="convert_pdf_note">Chaque page PDF devient une image. Le texte n\'est pas extrait d\'un PDF, donc il ne peut pas être transformé en texte modifiable ici.</string>
+    <string name="convert_pdf_note">Le texte est lu dans la couche de texte du PDF. Un PDF scanné n\'a pas de texte : ses pages sont alors gardées en images dans Word.</string>
     <string name="converting">Conversion…</string>
 </resources>

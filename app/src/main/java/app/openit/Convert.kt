@@ -25,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.text.PDFTextStripper
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -54,7 +57,7 @@ object Converter {
         val ext = normalExt(extOf(name))
         return when (kind) {
             DocKind.IMAGE -> listOf("png", "jpg", "webp", "pdf").filter { it != ext }
-            DocKind.PDF -> listOf("png", "jpg", "docx")
+            DocKind.PDF -> listOf("docx", "txt", "png", "jpg")
             DocKind.DOCX -> listOf("txt", "pdf")
             DocKind.TEXT -> if (ext == "csv" || ext == "tsv") {
                 listOf("docx", "pdf", "xlsx")
@@ -175,11 +178,46 @@ object Converter {
 
     // ---------- PDF ----------
 
-    private fun convertPdf(ctx: Context, src: Uri, base: String, target: String): List<String> =
+    private fun convertPdf(ctx: Context, src: Uri, base: String, target: String): List<String> {
+        if (target == "txt" || target == "docx") {
+            val text = extractText(ctx, src)
+            if (target == "txt") {
+                return listOf(save(ctx, base, "txt", "text/plain") { it.write(text.toByteArray(Charsets.UTF_8)) })
+            }
+            if (text.isNotBlank()) {
+                val paragraphs = text.split('\n').map { it.trimEnd('\r') }
+                return listOf(save(ctx, base, "docx", DOCX_MIME) { Formats.writeDocx(it, paragraphs) })
+            }
+            // No text layer means a scanned PDF, so its pages are kept as pictures instead.
+        }
+        return convertPdfPages(ctx, src, base, target)
+    }
+
+    /** Text from the PDF's text layer, one line per printed line. Empty for scanned PDFs. */
+    private fun extractText(ctx: Context, uri: Uri): String {
+        PDFBoxResourceLoader.init(ctx)
+        val file = copyToCache(ctx, uri)
+        val doc = PDDocument.load(file)
+        try {
+            return PDFTextStripper().getText(doc).trim()
+        } finally {
+            doc.close()
+        }
+    }
+
+    private fun copyToCache(ctx: Context, uri: Uri): File {
+        val file = File(ctx.cacheDir, "convert.pdf")
+        ctx.contentResolver.openInputStream(uri)?.use { input ->
+            file.outputStream().use { input.copyTo(it) }
+        } ?: throw IOException("Cannot open the file")
+        return file
+    }
+
+    /** Each page as a picture: one Word file, or one image file per page. */
+    private fun convertPdfPages(ctx: Context, src: Uri, base: String, target: String): List<String> =
         withPdf(ctx, src) { renderer ->
             val count = renderer.pageCount
             if (target == "docx") {
-                // Each page is kept as a picture; PDF text cannot be extracted on the phone.
                 val pages = (0 until count).map { i ->
                     val bmp = renderPage(renderer, i)
                     val bytes = ByteArrayOutputStream().also { bmp.compress(Bitmap.CompressFormat.JPEG, 85, it) }.toByteArray()
