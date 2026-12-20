@@ -293,7 +293,7 @@ private fun DocxEditor(vm: OpenitVM, opened: Opened) {
                     ?: throw IOException("Cannot open the file")
             }
         } catch (e: Exception) {
-            vm.reportFailure(stringResource(R.string.read_error))
+            vm.reportFailure(ctx.getString(R.string.read_error))
             value = emptyList()
         }
     }
@@ -360,7 +360,7 @@ private fun XlsxEditor(vm: OpenitVM, opened: Opened) {
                     ?: throw IOException("Cannot open the file")
             }
         } catch (e: Exception) {
-            vm.reportFailure(stringResource(R.string.read_error))
+            vm.reportFailure(ctx.getString(R.string.read_error))
             value = Formats.Sheet(emptyMap(), 0, 0)
         }
     }
